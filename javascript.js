@@ -78,7 +78,27 @@ function openIndex() {
 
 
 
-// Hover bubble functionality
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Hover bubble functionality
 
 document.addEventListener("DOMContentLoaded", () => {
     const hoverBubble = document.getElementById("hoverBubble");
@@ -109,3 +129,5 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+*/

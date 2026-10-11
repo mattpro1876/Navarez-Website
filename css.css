@@ -509,10 +509,67 @@ section {
 }
 .image-border{
     border: 2px solid var(--accent-orange);
-    padding: 10px;
+   padding: 10px;
+    display: flex;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: var(--card-bg);
 }
 
+/* Quiz 1 Image Hover Effect */
+.quiz1img-border{
+    border: 2px solid var(--accent-orange);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    border-radius: 30px;
+    background-color: var(--card-bg);
+}
+.quiz1img {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    border-radius: 12px;
+}
 
+.quiz1img:hover {
+    transform: scale(1.03);
+    filter: brightness(0.85);
+}
+
+.quiz-image-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tap-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+
+    background: var(--accent-orange);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.quiz-image-container:hover .tap-indicator {
+    opacity: 1;
+}
+
+/* Keep the indicator visible on touch devices */
+@media (hover: none) {
+    .tap-indicator {
+        opacity: 1;
+    }
+}
 
 
 
@@ -524,7 +581,8 @@ section {
     max-width: 90%;
     max-height: 80vh;
     object-fit: contain;
-    border-radius: 12px;
+    border-radius: 30px;
+    
     
 
 }
@@ -551,13 +609,10 @@ section {
     transform: translateY(-2px);
 }
 
-.image-page img:hover {
-
-    cursor: pointer;
-}
 
 
-/* Hover Bubble */
+
+/* Hover Bubble 
 #hoverBubble {
     position: fixed;
     top: 0;
@@ -581,6 +636,7 @@ section {
     
     transition: opacity 0.15s ease;
 }
+*/
 
 /* Footer */
 footer {

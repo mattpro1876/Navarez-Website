@@ -12,18 +12,22 @@
 
 <body>
 
-     <div class="image-page" onclick="showTask1()">
+     <div class="image-page" >
 
                 <h1>Quiz 1</h1>
+                <div class="quiz1img-border">
 
-                <img class="image-border" id="task1Image" src="images\quiz1F.jpg" alt="Quiz 1">
-                     <button class="btn-work" onclick="openIndex()">Back to Portfolio</button>
+                <img onclick="showTask1()" class=" quiz1img" id="task1Image" src="images\quiz1F.jpg" alt="Quiz 1">
+                     
+                     </div>
+                     <button class="btn-work" onclick="openIndex(); ">Back to Portfolio</button>
 
             </div>
     
    
 
-<span id="hoverBubble">Click me!</span>
+
+    <span class="tap-indicator">TAP TO VIEW</span>
 <script src="javascript.js"></script>
 
 </body>
