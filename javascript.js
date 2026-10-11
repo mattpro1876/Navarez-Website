@@ -55,9 +55,6 @@ function showTask1() {
     }
 }
 
-function enlarge(element) {
-    element.classList.toggle("enlarged");
-}
 
 // for quizes pages
 function openQuiz1() {
@@ -76,5 +73,39 @@ function openMidtermExam() {
     window.location.href = "midtermExam.html";
 }
 function openIndex() {
-    window.location.href = "index.html";
+    window.location.href = "index.html#portfolio";
 }
+
+
+
+// Hover bubble functionality
+
+document.addEventListener("DOMContentLoaded", () => {
+    const hoverBubble = document.getElementById("hoverBubble");
+
+    if (!hoverBubble) {
+        console.error("hoverBubble was not found!");
+        return;
+    }
+
+    const portfolioCards = document.querySelectorAll(
+      ".portfolio, .portfolio-card, .image-page img"
+);
+
+    portfolioCards.forEach(card => {
+        card.addEventListener("mouseenter", () => {
+            hoverBubble.style.visibility = "visible";
+            hoverBubble.style.opacity = "1";
+        });
+
+        card.addEventListener("mousemove", event => {
+            hoverBubble.style.left = (event.clientX + 15) + "px";
+            hoverBubble.style.top = (event.clientY + 15) + "px";
+        });
+
+        card.addEventListener("mouseleave", () => {
+            hoverBubble.style.opacity = "0";
+            hoverBubble.style.visibility = "hidden";
+        });
+    });
+});
