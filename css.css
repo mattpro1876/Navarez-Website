@@ -150,7 +150,6 @@ section {
     justify-content: center;
 }
 
-
 .home-image-container img {
     width: 100%;
 
@@ -185,6 +184,33 @@ section {
     margin-bottom: 20px;
 
     letter-spacing: 2px;
+
+    background: linear-gradient(
+        115deg,
+        #000000 0%,
+        #000000 38%,
+        #555555 43%,
+        #ffffff 48%,
+        #b0b0b0 52%,
+        #000000 58%,
+        #000000 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 50%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: name-text-shine 5s linear infinite;
+}
+
+@keyframes name-text-shine {
+    0% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 
@@ -388,6 +414,10 @@ section {
     gap: 30px;
 }
 
+.finals-quiz-grid {
+    grid-template-columns: repeat(2, minmax(250px, 350px));
+    justify-content: center;
+}
 
 .portfolio-card {
     background-color: var(--card-bg);
@@ -535,6 +565,17 @@ section {
 .quiz1img:hover {
     transform: scale(1.03);
     filter: brightness(0.85);
+}
+
+.no-hover-img {
+    cursor: default;
+    transition: none;
+    border-radius: 12px;
+}
+
+.no-hover-img:hover {
+    transform: none;
+    filter: none;
 }
 
 .quiz-image-container {

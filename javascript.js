@@ -43,37 +43,72 @@ window.addEventListener('scroll', () => {
 // for picture in porfolio
 function showTask1() {
     const image = document.getElementById("task1Image");
-
+    const imageBase = window.location.pathname.includes("/html/") ? "../images/" : "images/";
 
     if (image.src.includes("images/quiz1F.jpg")) {
-
-        image.src = "images/quiz2B.jpg";
-
+        image.src = `${imageBase}quiz2B.jpg`;
     }
     else {
-        image.src = "images/quiz1F.jpg";
+        image.src = `${imageBase}quiz1F.jpg`;
+    }
+}
+
+function showProject1() {
+    const image = document.getElementById("project1Image");
+    const imageBase = window.location.pathname.includes("/html/") ? "../images/" : "images/";
+
+    if (image.src.includes("images/project1.jpg")) {
+        image.src = `${imageBase}project1B.jpg`;
+    }
+    else {
+        image.src = `${imageBase}project1.jpg`;
+    }
+}
+
+function showProject2() {
+    const image = document.getElementById("project2Image");
+    const imageBase = window.location.pathname.includes("/html/") ? "../images/" : "images/";
+
+    if (image.src.includes("images/project2A.jpg")) {
+        image.src = `${imageBase}project2B.jpg`;
+    }
+    else {
+        image.src = `${imageBase}project2A.jpg`;
     }
 }
 
 
 // for quizes pages
 function openQuiz1() {
-    window.location.href = "quiz1.html";
+    window.location.href = "html/quiz1.html";
 }
 function openQuiz2() {
-    window.location.href = "quiz2.html";
+    window.location.href = "html/quiz2.html";
 }
 function openQuiz3() {
-    window.location.href = "quiz3.html";
+    window.location.href = "html/quiz3.html";
+}
+function openQuiz4() {
+    window.location.href = "html/quiz4.html";
+}
+function openQuiz5() {
+    window.location.href = "html/quiz5.html";
+}
+function openProject1() {
+    window.location.href = "html/project1.html";
+}
+function openProject2() {
+    window.location.href = "html/project2.html";
 }
 function openLongQuiz1() {
-    window.location.href = "longQuiz1.html";
+    window.location.href = "html/longQuiz1.html";
 }
 function openMidtermExam() {
-    window.location.href = "midtermExam.html";
+    window.location.href = "html/midtermExam.html";
 }
-function openIndex() {
-    window.location.href = "index.html#portfolio";
+function openIndex(target = "portfolio") {
+    const indexPath = window.location.pathname.includes("/html/") ? "../index.html" : "index.html";
+    window.location.href = `${indexPath}#${target}`;
 }
 
 
