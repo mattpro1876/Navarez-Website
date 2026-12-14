@@ -111,6 +111,33 @@ function openIndex(target = "portfolio") {
     window.location.href = `${indexPath}#${target}`;
 }
 
+const colorwaysCard = document.querySelector(".colorways-portfolio");
+const colorwaysStage = colorwaysCard?.querySelector(".colorways-stage");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (colorwaysCard && colorwaysStage && finePointer.matches && !reducedMotion.matches) {
+    colorwaysCard.addEventListener("pointermove", event => {
+        const bounds = colorwaysCard.getBoundingClientRect();
+        const horizontalPosition = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const verticalPosition = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        colorwaysStage.style.setProperty(
+            "--colorways-tilt-x",
+            `${(-verticalPosition * 4).toFixed(2)}deg`
+        );
+        colorwaysStage.style.setProperty(
+            "--colorways-tilt-y",
+            `${(horizontalPosition * 4).toFixed(2)}deg`
+        );
+    });
+
+    colorwaysCard.addEventListener("pointerleave", () => {
+        colorwaysStage.style.setProperty("--colorways-tilt-x", "0deg");
+        colorwaysStage.style.setProperty("--colorways-tilt-y", "0deg");
+    });
+}
+
 
 
 
